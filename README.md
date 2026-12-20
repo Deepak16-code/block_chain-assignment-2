@@ -2,7 +2,7 @@
 
 A menu-driven Python console application demonstrating **SHA-256 hashing**, **ECDSA digital signatures (secp256k1)**, and a **dictionary-backed Vehicle Registration System** with duplicate number-plate prevention.
 
-> **Zero external dependencies:** Implements pure-Python ECDSA over `secp256k1` (Bitcoin & Ethereum's elliptic curve) using only Python 3.9+ standard library modules (`hashlib`, `secrets`).
+
 
 ## Features
 
