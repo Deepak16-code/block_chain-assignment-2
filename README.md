@@ -30,7 +30,6 @@ A menu-driven Python console application demonstrating **SHA-256 hashing**, **EC
 ├── crypto_blockchain_app.py       # Main menu-driven console app
 ├── ecdsa_secp256k1.py             # Pure-Python SHA-256 + ECDSA (secp256k1) module
 ├── test_crypto_blockchain_app.py  # Automated unittest suite
-├── Blockchain assignment 2.docx.pdf
 ├── .gitignore
 └── README.md
 ```
