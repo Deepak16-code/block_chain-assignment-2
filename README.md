@@ -49,13 +49,12 @@ python -m unittest test_crypto_blockchain_app.py -v
 
 > **Note:** `ecdsa_secp256k1.py` is written cleanly for learning and coursework demonstration. For production security systems, always use audited constant-time libraries such as `cryptography` / OpenSSL.
 
-## GitHub Upload Instructions
+## GitHub Repository
+
+- **Repo URL:** https://github.com/Deepak16-code/block_chain-assignment-2
 
 ```bash
-git init
-git add .
-git commit -m "Add Cryptography and Blockchain Fundamentals assignment"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
+git clone https://github.com/Deepak16-code/block_chain-assignment-2.git
+cd block_chain-assignment-2
+python crypto_blockchain_app.py
 ```
