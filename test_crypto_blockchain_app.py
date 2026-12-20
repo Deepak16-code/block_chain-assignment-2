@@ -1,5 +1,3 @@
-"""Automated unit tests for Cryptography and Blockchain Fundamentals."""
-
 import unittest
 
 from crypto_blockchain_app import VehicleRegistry
@@ -32,7 +30,7 @@ class TestCryptographyAndRegistry(unittest.TestCase):
         sig = sign_message(message, priv)
         self.assertTrue(verify_signature(message, sig, pub))
 
-        # Round-trip hex serialization
+
         pub_rt = parse_public_key(format_public_key(pub))
         sig_rt = parse_signature(format_signature(sig))
         self.assertTrue(verify_signature(message, sig_rt, pub_rt))
@@ -52,25 +50,25 @@ class TestCryptographyAndRegistry(unittest.TestCase):
         ok, _ = reg.register_vehicle("mh12 ab 1234", "Priya Nair", "Honda City")
         self.assertTrue(ok)
 
-        # Retrieve with different casing / spacing
+
         found, rec, _ = reg.get_vehicle("MH12   AB 1234")
         self.assertTrue(found)
         self.assertIsNotNone(rec)
         self.assertEqual(rec.owner, "Priya Nair")
         self.assertEqual(rec.model, "Honda City")
 
-        # Reject duplicate plate
+
         dup_ok, dup_msg = reg.register_vehicle("MH12 AB 1234", "Other Person", "Swift")
         self.assertFalse(dup_ok)
         self.assertIn("Duplicate", dup_msg)
 
-        # Missing vehicle error
+
         missing_ok, missing_rec, missing_msg = reg.get_vehicle("DL01ZZ9999")
         self.assertFalse(missing_ok)
         self.assertIsNone(missing_rec)
         self.assertIn("not found", missing_msg)
 
-        # Empty field validation
+
         empty_ok, _ = reg.register_vehicle("", "Owner", "Model")
         self.assertFalse(empty_ok)
 

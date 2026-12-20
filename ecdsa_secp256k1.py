@@ -1,20 +1,10 @@
-"""
-Pure-Python ECDSA over secp256k1 with SHA-256 (zero external dependencies).
-
-Curve parameters match SEC 2 secp256k1 (used by Bitcoin and Ethereum):
-    y^2 = x^3 + 7 (mod P)
-
-NOTE: Intended for educational and assignment demonstration purposes.
-Production systems should use audited constant-time libraries such as `cryptography`.
-"""
-
 from __future__ import annotations
 
 import hashlib
 import secrets
 from typing import Optional, Tuple
 
-# secp256k1 domain parameters
+
 P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
 A = 0
 B = 7
@@ -28,14 +18,14 @@ Signature = Tuple[int, int]
 
 
 def _mod_inv(k: int, mod: int) -> int:
-    """Return modular multiplicative inverse of k modulo mod."""
+
     if k == 0:
         raise ZeroDivisionError("Cannot invert 0.")
     return pow(k, -1, mod)
 
 
 def _point_add(p1: Point, p2: Point) -> Point:
-    """Add two points on the secp256k1 curve."""
+
     if p1 is None:
         return p2
     if p2 is None:
@@ -58,7 +48,7 @@ def _point_add(p1: Point, p2: Point) -> Point:
 
 
 def _scalar_mult(k: int, point: Point) -> Point:
-    """Compute k * point using double-and-add."""
+
     k %= N
     if k == 0 or point is None:
         return None
@@ -76,7 +66,7 @@ def _scalar_mult(k: int, point: Point) -> Point:
 
 
 def sha256_hex(message: str) -> str:
-    """Return the lowercase SHA-256 hex digest of a UTF-8 string."""
+
     return hashlib.sha256(message.encode("utf-8")).hexdigest()
 
 
@@ -86,7 +76,7 @@ def _hash_to_int(message: str) -> int:
 
 
 def generate_keypair() -> Tuple[int, Tuple[int, int]]:
-    """Generate a random (private_key, public_key_point) pair on secp256k1."""
+
     private_key = secrets.randbelow(N - 1) + 1
     public_key = _scalar_mult(private_key, G)
     assert public_key is not None
@@ -94,13 +84,13 @@ def generate_keypair() -> Tuple[int, Tuple[int, int]]:
 
 
 def format_public_key(public_key: Tuple[int, int]) -> str:
-    """Return uncompressed hex representation (04 || x || y)."""
+
     x, y = public_key
     return f"04{x:064x}{y:064x}"
 
 
 def parse_public_key(hex_key: str) -> Tuple[int, int]:
-    """Parse an uncompressed hex public key (04 || x || y) and verify it lies on secp256k1."""
+
     cleaned = hex_key.strip().lower()
     if not cleaned.startswith("04") or len(cleaned) != 130:
         raise ValueError("Public key must be a 130-character hex string starting with '04'.")
@@ -112,7 +102,7 @@ def parse_public_key(hex_key: str) -> Tuple[int, int]:
 
 
 def sign_message(message: str, private_key: int) -> Signature:
-    """Sign a UTF-8 message using ECDSA (SHA-256 + secp256k1)."""
+
     if not (1 <= private_key < N):
         raise ValueError("Private key out of valid range.")
     z = _hash_to_int(message)
@@ -132,7 +122,7 @@ def sign_message(message: str, private_key: int) -> Signature:
 
 
 def verify_signature(message: str, signature: Signature, public_key: Tuple[int, int]) -> bool:
-    """Verify an ECDSA signature (r, s) for a message and public key."""
+
     r, s = signature
     if not (1 <= r < N and 1 <= s < N):
         return False
@@ -153,13 +143,13 @@ def verify_signature(message: str, signature: Signature, public_key: Tuple[int, 
 
 
 def format_signature(signature: Signature) -> str:
-    """Encode (r, s) as a 128-character hex string."""
+
     r, s = signature
     return f"{r:064x}{s:064x}"
 
 
 def parse_signature(hex_sig: str) -> Signature:
-    """Decode a 128-character hex string back into (r, s)."""
+
     cleaned = hex_sig.strip().lower()
     if len(cleaned) != 128:
         raise ValueError("Signature must be a 128-character hex string.")

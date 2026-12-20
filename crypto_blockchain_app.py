@@ -1,20 +1,3 @@
-"""
-Blockchain Assignment 2: Cryptography and Blockchain Fundamentals
-
-Menu-driven console application covering:
-1. SHA-256 Hashing of any user message
-2. Digital Signatures using a public-private key pair (ECDSA on secp256k1 + SHA-256)
-   - Generate key pair
-   - Sign message with private key
-   - Verify signature with public key (detects tampering!)
-3. Vehicle Registration System (dictionary-backed)
-   - Register vehicle (number plate, owner, model) with duplicate-plate prevention
-   - Retrieve vehicle details by number plate with clear error handling
-   - List all registered vehicles
-
-Zero external dependencies — uses Python standard library only.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -35,13 +18,13 @@ from ecdsa_secp256k1 import (
 
 
 def _normalize_plate(raw_plate: str) -> str:
-    """Normalize a number plate for reliable case-insensitive uniqueness."""
+
     return " ".join(raw_plate.strip().upper().split())
 
 
 @dataclass
 class VehicleRecord:
-    """Stored vehicle registration entry."""
+
 
     number_plate: str
     owner: str
@@ -50,13 +33,13 @@ class VehicleRecord:
 
 
 class VehicleRegistry:
-    """Simple dictionary-based Vehicle Registration System with duplicate prevention."""
+
 
     def __init__(self) -> None:
         self._records: Dict[str, VehicleRecord] = {}
 
     def register_vehicle(self, number_plate: str, owner: str, model: str) -> Tuple[bool, str]:
-        """Store a new vehicle. Rejects empty inputs and duplicate number plates."""
+
         plate = _normalize_plate(number_plate)
         clean_owner = owner.strip()
         clean_model = model.strip()
@@ -84,7 +67,7 @@ class VehicleRegistry:
         return True, f"Vehicle registered successfully: [{plate}] {clean_model} — Owner: {clean_owner}"
 
     def get_vehicle(self, number_plate: str) -> Tuple[bool, Optional[VehicleRecord], str]:
-        """Retrieve vehicle details by number plate."""
+
         plate = _normalize_plate(number_plate)
         if not plate:
             return False, None, "Please enter a valid number plate."
@@ -94,12 +77,12 @@ class VehicleRegistry:
         return True, record, "Vehicle found."
 
     def list_vehicles(self) -> List[VehicleRecord]:
-        """Return all registered vehicles sorted by number plate."""
+
         return [self._records[p] for p in sorted(self._records)]
 
 
 def display_menu() -> None:
-    """Display the main interactive menu."""
+
     print("\n" + "=" * 54)
     print("   CRYPTOGRAPHY & BLOCKCHAIN FUNDAMENTALS")
     print("=" * 54)
@@ -115,7 +98,7 @@ def display_menu() -> None:
 
 
 def main() -> None:
-    """Run the menu-driven console loop."""
+
     registry = VehicleRegistry()
     private_key: Optional[int] = None
     public_key: Optional[Tuple[int, int]] = None
