@@ -30,6 +30,7 @@ A menu-driven Python console application demonstrating **SHA-256 hashing**, **EC
 ├── crypto_blockchain_app.py       # Main menu-driven console app
 ├── ecdsa_secp256k1.py             # Pure-Python SHA-256 + ECDSA (secp256k1) module
 ├── test_crypto_blockchain_app.py  # Automated unittest suite
+├── screenshots/                   # Terminal output screenshots
 ├── .gitignore
 └── README.md
 ```
@@ -45,5 +46,31 @@ python crypto_blockchain_app.py
 ```bash
 python -m unittest test_crypto_blockchain_app.py -v
 ```
+
+## Output Screenshots
+
+### 1. Generate SHA-256 Hash
+![SHA-256 Hash](screenshots/01_sha256_hash.png)
+
+### 2. Generate ECDSA (secp256k1) Key Pair
+![Generate Key Pair](screenshots/02_generate_keypair.png)
+
+### 3. Sign Message with Private Key
+![Sign Message](screenshots/03_sign_message.png)
+
+### 4. Verify Digital Signature with Public Key
+![Verify Signature](screenshots/04_verify_signature.png)
+
+### 5. Register Vehicle 1
+![Register Vehicle 1](screenshots/05_register_vehicle_1.png)
+
+### 6. Register Vehicle 2
+![Register Vehicle 2](screenshots/06_register_vehicle_2.png)
+
+### 7. Retrieve Vehicle Details by Number Plate
+![Retrieve Vehicle](screenshots/07_retrieve_vehicle.png)
+
+### 8. List All Registered Vehicles & Exit
+![List Vehicles and Exit](screenshots/08_list_vehicles_and_exit.png)
 
 
